@@ -49,8 +49,9 @@ examples/               # usage examples — run with `npm run examples`
 npm ci            # install dependencies
 npm run build     # tsc -b (required before test/bench/examples)
 npm run test      # vitest
-npm run lint      # eslint
-npm run format    # prettier
+npm run lint      # oxlint (needs Node.js 22.18 or later)
+npm run format    # oxfmt
+npm run format:check
 npm run examples  # run examples (builds first)
 npm run bench     # run benchmarks (builds first)
 ```
@@ -85,7 +86,7 @@ Per [RFC 9576](https://datatracker.ietf.org/doc/html/rfc9576) (Privacy Pass Arch
 
 ### Type Imports/Exports
 
-ESLint enforces `consistent-type-imports` and `consistent-type-exports`:
+Oxlint enforces `consistent-type-imports` and `consistent-type-exports`:
 
 ```typescript
 // use `import type` for type-only imports

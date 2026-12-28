@@ -170,7 +170,6 @@ describe.each(vectors)('GenericBatched-Vector-%#', (v: Vectors) => {
                     if (tokenResponse === null) {
                         throw new Error('should not be null');
                     }
-                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
                     token = await client.finalize(tokenResponse as publicVerif.TokenResponse);
                     break;
                 }

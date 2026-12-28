@@ -22,15 +22,16 @@ We provide examples in the [examples folder](examples).
 
 ### Development
 
-| Task            | NPM scripts          |
-|-----------------|----------------------|
-| Installing      | `$ npm ci`           |
-| Building        | `$ npm run build`    |
-| Unit Tests      | `$ npm run test`     |
-| Examples        | `$ npm run examples` |
-| Benchmarking    | `$ npm run bench`    |
-| Code Linting    | `$ npm run lint`     |
-| Code Formatting | `$ npm run format`   |
+| Task            | NPM scripts              |
+| --------------- | ------------------------ |
+| Installing      | `$ npm ci`               |
+| Building        | `$ npm run build`        |
+| Unit Tests      | `$ npm run test`         |
+| Examples        | `$ npm run examples`     |
+| Benchmarking    | `$ npm run bench`        |
+| Code Linting    | `$ npm run lint`         |
+| Code Formatting | `$ npm run format`       |
+| Format Check    | `$ npm run format:check` |
 
 ### License
 
