@@ -9,7 +9,8 @@ import {
     BlindRSAMode,
 } from './pub_verif_token.js';
 import { Client as PrivateVerifClient, VOPRF } from './priv_verif_token.js';
-import { fetchToken, type PrivacyPassClient } from './issuance.js';
+import type { PrivacyPassClient } from './issuance.js';
+import { fetchToken } from './issuance.js';
 export { tokenEntryToSerializedLength } from './token_types.js';
 import { tokenRequestToTokenTypeEntry as tokenRequestToTokenTypeEntryBase } from './token_types.js';
 

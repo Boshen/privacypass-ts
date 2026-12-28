@@ -12,13 +12,8 @@ import {
     Issuer,
     TokenRequest,
 } from '../src/generic_batched_token';
-import {
-    type Token,
-    TokenChallenge,
-    TOKEN_TYPES,
-    privateVerif,
-    publicVerif,
-} from '../src/index.js';
+import type { Token } from '../src/index.js';
+import { TokenChallenge, TOKEN_TYPES, privateVerif, publicVerif } from '../src/index.js';
 
 import { keysFromVector as type2KeysFromVector } from './pub_verif_token.js';
 import { hexToUint8, uint8ToHex } from './util.js';
@@ -97,7 +92,7 @@ describe.each(vectors)('GenericBatched-Vector-%#', (v: Vectors) => {
                     }
                     const salt = hexToUint8(issuance.salt);
                     const mode =
-                        salt.length == (publicVerif.BlindRSAMode.PSS as number)
+                        salt.length === (publicVerif.BlindRSAMode.PSS as number)
                             ? publicVerif.BlindRSAMode.PSS
                             : publicVerif.BlindRSAMode.PSSZero;
 

@@ -53,7 +53,8 @@ async function rsaVariant(mode: BlindRSAMode): Promise<boolean> {
     const isValid = await origin.verify(token, issuer.publicKey);
 
     console.log('Public-Verifiable tokens');
-    console.log(`    Suite: ${TOKEN_TYPES.BLIND_RSA.suite[mode as unknown as BlindRSAMode]()}`);
+    // eslint-disable-next-line security/detect-object-injection
+    console.log(`    Suite: ${TOKEN_TYPES.BLIND_RSA.suite[mode]()}`);
     console.log(`    Valid token: ${isValid}`);
     return isValid;
 }

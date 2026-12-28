@@ -303,7 +303,7 @@ export class Issuer {
             // last 8 bits of token_key_id).
             const tokenKeyId = await issuer.tokenKeyID();
             const truncated = tokenKeyId[tokenKeyId.length - 1];
-            if (truncated == truncatedTokenKeyId) {
+            if (truncated === truncatedTokenKeyId) {
                 return issuer;
             }
         }
@@ -318,7 +318,6 @@ export class Issuer {
                 const issuer = await this.issuer(tokenType, tokenRequest.truncatedTokenKeyId);
                 const response = await issuer.issue(tokenRequest.tokenRequest);
                 tokenResponses.push(new OptionalTokenResponse(response));
-                // eslint-disable-next-line @typescript-eslint/no-unused-vars
             } catch (e) {
                 console.log(e);
                 tokenResponses.push(new OptionalTokenResponse(null));

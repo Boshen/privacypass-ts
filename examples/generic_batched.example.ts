@@ -4,7 +4,8 @@
 /* eslint-disable security/detect-object-injection */
 
 import { TokenRequest } from '../src/generic_batched_token.js';
-import { type Token, type TokenChallenge, genericBatched, publicVerif } from '../src/index.js';
+import type { Token, TokenChallenge } from '../src/index.js';
+import { genericBatched, publicVerif } from '../src/index.js';
 type BlindRSAMode = publicVerif.BlindRSAMode;
 const { Client, Issuer } = genericBatched;
 

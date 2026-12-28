@@ -25,7 +25,8 @@ import vectorsRust from './test_data/pub_verif_rfc9578.rust.json';
 
 const vectors = [...vectorsGo, ...vectorsRust];
 
-import { keysFromVector, type Vectors } from './pub_verif_token.js';
+import type { Vectors } from './pub_verif_token.js';
+import { keysFromVector } from './pub_verif_token.js';
 import { convertEncToRSASSAPSS } from '../src/rsa_util.js';
 
 describe.each(vectors)('PublicVerifiable-Vector-%#', (v: Vectors) => {
@@ -38,7 +39,7 @@ describe.each(vectors)('PublicVerifiable-Vector-%#', (v: Vectors) => {
 
         const salt = hexToUint8(v.salt);
         const mode =
-            salt.length == (BlindRSAMode.PSS as number) ? BlindRSAMode.PSS : BlindRSAMode.PSSZero;
+            salt.length === (BlindRSAMode.PSS as number) ? BlindRSAMode.PSS : BlindRSAMode.PSSZero;
         const nonce = hexToUint8(v.nonce);
         const blind = hexToUint8(v.blind);
         const challengeSerialized = hexToUint8(v.token_challenge);
@@ -92,7 +93,7 @@ test('header_to_token returns an Authorization header value', async () => {
     const [{ privateKey, publicKey }, publicKeyEnc] = await keysFromVector(v);
     const salt = hexToUint8(v.salt);
     const mode =
-        salt.length == (BlindRSAMode.PSS as number) ? BlindRSAMode.PSS : BlindRSAMode.PSSZero;
+        salt.length === (BlindRSAMode.PSS as number) ? BlindRSAMode.PSS : BlindRSAMode.PSSZero;
     const nonce = hexToUint8(v.nonce);
     const blind = hexToUint8(v.blind);
     const tokChl = TokenChallenge.deserialize(hexToUint8(v.token_challenge));

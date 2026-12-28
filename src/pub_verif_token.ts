@@ -1,23 +1,17 @@
 // Copyright (c) 2023 Cloudflare, Inc.
 // Licensed under the Apache-2.0 license found in the LICENSE file or at https://opensource.org/licenses/Apache-2.0
 
-import {
-    type BlindRSA,
-    type PartiallyBlindRSA,
-    type BlindRSAPlatformParams,
-    RSABSSA,
-    RSAPBSSA,
-} from '@cloudflare/blindrsa-ts';
+import type { BlindRSA, BlindRSAPlatformParams, PartiallyBlindRSA } from '@cloudflare/blindrsa-ts';
+import { RSABSSA, RSAPBSSA } from '@cloudflare/blindrsa-ts';
 
 import { convertEncToRSASSAPSS, convertRSASSAPSSToEnc } from './rsa_util.js';
 import { joinAll } from './util.js';
+import type { TokenTypeEntry, TokenTypeValue } from './auth_scheme/private_token.js';
 import {
     AuthenticatorInput,
     Extensions,
     Token,
     TokenChallenge,
-    type TokenTypeEntry,
-    type TokenTypeValue,
 } from './auth_scheme/private_token.js';
 import { BLIND_RSA_TOKEN_TYPE, PARTIALLY_BLIND_RSA_TOKEN_TYPE } from './token_types.js';
 
@@ -277,7 +271,8 @@ export class Issuer extends PubliclyVerifiableIssuer {
         mode: BlindRSAMode,
         algorithm: Pick<RsaHashedKeyGenParams, 'modulusLength' | 'publicExponent'>,
     ): Promise<CryptoKeyPair> {
-        const suite = BLIND_RSA.suite[mode as unknown as BlindRSAMode]();
+        // eslint-disable-next-line security/detect-object-injection
+        const suite = BLIND_RSA.suite[mode]();
         return suite.generateKey(algorithm);
     }
 }
@@ -292,7 +287,8 @@ export class IssuerWithMetadata extends PubliclyVerifiableIssuer {
         algorithm: Pick<RsaHashedKeyGenParams, 'modulusLength' | 'publicExponent'>,
         generateSafePrimeSync?: (length: number) => bigint,
     ): Promise<CryptoKeyPair> {
-        const suite = PARTIALLY_BLIND_RSA.suite[mode as unknown as PartiallyBlindRSAMode]();
+        // eslint-disable-next-line security/detect-object-injection
+        const suite = PARTIALLY_BLIND_RSA.suite[mode]();
         return suite.generateKey(algorithm, generateSafePrimeSync);
     }
 }

@@ -1,7 +1,7 @@
 // Copyright (c) 2023 Cloudflare, Inc.
 // Licensed under the Apache-2.0 license found in the LICENSE file or at https://opensource.org/licenses/Apache-2.0
 
-import type { FinalizeData } from '@cloudflare/voprf-ts';
+import type { DLEQParams, FinalizeData, Group, HashID, SuiteID } from '@cloudflare/voprf-ts';
 import {
     Evaluation,
     EvaluationRequest,
@@ -9,19 +9,10 @@ import {
     VOPRFClient,
     VOPRFServer,
     generateKeyPair,
-    type DLEQParams,
-    type Group,
-    type SuiteID,
-    type HashID,
     DLEQProof,
 } from '@cloudflare/voprf-ts';
-import {
-    AuthenticatorInput,
-    Token,
-    TokenChallenge,
-    type TokenTypeEntry,
-    type TokenTypeValue,
-} from './auth_scheme/private_token.js';
+import type { TokenTypeEntry, TokenTypeValue } from './auth_scheme/private_token.js';
+import { AuthenticatorInput, Token, TokenChallenge } from './auth_scheme/private_token.js';
 import { joinAll } from './util.js';
 import { VOPRF_TOKEN_TYPE } from './token_types.js';
 

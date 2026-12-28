@@ -74,9 +74,8 @@ async function rsaVariant(mode: PartiallyBlindRSAMode): Promise<boolean> {
     const isValid = await origin.verify(token, issuer.publicKey);
 
     console.log('Public-Verifiable With Metadata tokens');
-    console.log(
-        `    Suite: ${TOKEN_TYPES.PARTIALLY_BLIND_RSA.suite[mode as unknown as PartiallyBlindRSAMode]()}`,
-    );
+    // eslint-disable-next-line security/detect-object-injection
+    console.log(`    Suite: ${TOKEN_TYPES.PARTIALLY_BLIND_RSA.suite[mode]()}`);
     console.log(`    Valid token: ${isValid}`);
     return isValid;
 }
