@@ -33,6 +33,7 @@ export default defineConfig({
         'typescript/no-unsafe-type-assertion': 'off',
 
         // Rules this project already enforced that are not in the preset.
+        'eslint/no-constant-condition': ['error', { checkLoops: 'all' }],
         'eslint/no-unused-vars': [
             'error',
             {
