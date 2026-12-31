@@ -47,9 +47,9 @@ examples/               # usage examples — run with `npm run examples`
 
 ```bash
 npm ci            # install dependencies
-npm run build     # tsc -b (required before test/examples)
-npm run test      # vp test (Vitest)
-npm run check     # vp check: format and lint (needs Node.js 22.18 or later)
+npm run build     # tsc -b, writes lib/src
+npm run test      # vp test (Vitest), runs the sources
+npm run check     # vp check: format, lint and types (needs Node.js 22.18 or later)
 npm run check:fix # fix format and lint findings
 npm run lint      # vp lint (Oxlint)
 npm run format    # vp fmt (Oxfmt)
