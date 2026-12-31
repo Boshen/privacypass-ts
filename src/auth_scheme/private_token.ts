@@ -135,7 +135,7 @@ export class TokenChallenge {
         new DataView(b).setUint8(0, this.redemptionContext.length);
         output.push(b);
 
-        b = this.redemptionContext.buffer;
+        b = this.redemptionContext.buffer as ArrayBuffer;
         output.push(b);
 
         b = new ArrayBuffer(2);
@@ -234,13 +234,13 @@ export class AuthenticatorInput {
         new DataView(b).setUint16(0, this.tokenType);
         output.push(b);
 
-        b = this.nonce.buffer;
+        b = this.nonce.buffer as ArrayBuffer;
         output.push(b);
 
-        b = this.challengeDigest.buffer;
+        b = this.challengeDigest.buffer as ArrayBuffer;
         output.push(b);
 
-        b = this.tokenKeyId.buffer;
+        b = this.tokenKeyId.buffer as ArrayBuffer;
         output.push(b);
 
         return new Uint8Array(joinAll(output));
@@ -286,7 +286,10 @@ export class Token {
 
     serialize(): Uint8Array {
         return new Uint8Array(
-            joinAll([this.authInput.serialize().buffer, this.authenticator.buffer]),
+            joinAll([
+                this.authInput.serialize().buffer as ArrayBuffer,
+                this.authenticator.buffer as ArrayBuffer,
+            ]),
         );
     }
 }
@@ -351,7 +354,7 @@ export class Extension {
         new DataView(b).setUint16(0, this.extensionData.length);
         output.push(b);
 
-        b = this.extensionData.buffer;
+        b = this.extensionData.buffer as ArrayBuffer;
         output.push(b);
 
         return new Uint8Array(joinAll(output));
@@ -404,7 +407,7 @@ export class Extensions {
     }
 
     serialize(): Uint8Array {
-        const output = new Array<ArrayBuffer>();
+        const output = new Array<ArrayBuffer | Uint8Array>();
 
         let length = 0;
         for (const extension of this.extensions) {

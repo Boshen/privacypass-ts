@@ -25,7 +25,7 @@ describe('RSA-PSS', () => {
         const spkiEncoded = convertRSASSAPSSToEnc(publicKeyPSS);
         const publicKeyIssuerPromise = crypto.subtle.importKey(
             'spki',
-            spkiEncoded,
+            spkiEncoded as BufferSource,
             { name: 'RSA-PSS', hash: 'SHA-384' },
             true,
             ['verify'],

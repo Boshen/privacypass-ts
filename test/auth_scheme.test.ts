@@ -33,7 +33,9 @@ test.each(tokenVectors)('AuthScheme-TokenVector-%#', async (v: TokenVectors) => 
     const challengeSerialized = challenge.serialize();
     testSerialize(TokenChallenge, challenge);
 
-    const context = new Uint8Array(await crypto.subtle.digest('SHA-256', challengeSerialized));
+    const context = new Uint8Array(
+        await crypto.subtle.digest('SHA-256', challengeSerialized as BufferSource),
+    );
     const authInput = new AuthenticatorInput(
         TOKEN_TYPES.BLIND_RSA,
         TOKEN_TYPES.BLIND_RSA.value,

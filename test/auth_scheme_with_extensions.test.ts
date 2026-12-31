@@ -102,7 +102,9 @@ test.each(tokenVectors)('AuthScheme-TokenVector-%#', async (v: TokenVectors) => 
     const challengeSerialized = challenge.serialize();
     testSerialize(TokenChallenge, challenge);
 
-    const context = new Uint8Array(await crypto.subtle.digest('SHA-256', challengeSerialized));
+    const context = new Uint8Array(
+        await crypto.subtle.digest('SHA-256', challengeSerialized as BufferSource),
+    );
     // use PARTIALLY_BLIND_RSA because it is a has public extensions
     const authInput = new AuthenticatorInput(
         TOKEN_TYPES.PARTIALLY_BLIND_RSA,

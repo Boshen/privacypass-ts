@@ -79,7 +79,9 @@ function getCryptoKey(publicKey: Uint8Array): Promise<CryptoKey> {
     // See https://github.com/w3c/webcrypto/pull/325
     const spkiEncoded = convertRSASSAPSSToEnc(publicKey);
 
-    return crypto.subtle.importKey('spki', spkiEncoded, BLIND_RSA.rsaParams, true, ['verify']);
+    return crypto.subtle.importKey('spki', spkiEncoded as BufferSource, BLIND_RSA.rsaParams, true, [
+        'verify',
+    ]);
 }
 
 export async function getPublicKeyBytes(publicKey: CryptoKey): Promise<Uint8Array> {
@@ -87,7 +89,7 @@ export async function getPublicKeyBytes(publicKey: CryptoKey): Promise<Uint8Arra
 }
 
 async function getTokenKeyID(publicKey: Uint8Array): Promise<Uint8Array> {
-    return new Uint8Array(await crypto.subtle.digest('SHA-256', publicKey));
+    return new Uint8Array(await crypto.subtle.digest('SHA-256', publicKey as BufferSource));
 }
 
 export class TokenRequest {
@@ -335,7 +337,7 @@ abstract class PubliclyVerifiableClient {
     ): Promise<TokenRequest> {
         const nonce = crypto.getRandomValues(new Uint8Array(32));
         const challengeDigest = new Uint8Array(
-            await crypto.subtle.digest('SHA-256', tokChl.serialize()),
+            await crypto.subtle.digest('SHA-256', tokChl.serialize() as BufferSource),
         );
 
         const tokenKeyId = await getTokenKeyID(issuerPublicKey);

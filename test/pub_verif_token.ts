@@ -29,7 +29,7 @@ export async function keysFromVector(
 
     const privateKey = await crypto.subtle.importKey(
         'pkcs8',
-        payload,
+        payload as BufferSource,
         { name: 'RSA-PSS', hash: 'SHA-384' },
         true,
         ['sign'],
@@ -38,7 +38,7 @@ export async function keysFromVector(
     const spkiEncoded = publicVerif.convertRSASSAPSSToEnc(hexToUint8(v.pkS));
     const publicKey = await crypto.subtle.importKey(
         'spki',
-        spkiEncoded,
+        spkiEncoded as BufferSource,
         { name: 'RSA-PSS', hash: 'SHA-384' },
         true,
         ['verify'],

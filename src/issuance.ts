@@ -65,7 +65,7 @@ export async function sendTokenRequest(
     const issuerResponse = await fetch(issuerUrl, {
         method: 'POST',
         headers,
-        body: tokReqBytes,
+        body: tokReqBytes as BufferSource,
     });
 
     if (issuerResponse.status !== 200) {

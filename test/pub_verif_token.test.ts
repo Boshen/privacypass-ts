@@ -127,7 +127,7 @@ test('header_to_token returns an Authorization header value', async () => {
 
             const tokenRequest = TokenRequest.deserialize(TOKEN_TYPES.BLIND_RSA, init.body);
             const tokenResponse = await issuer.issue(tokenRequest);
-            return new Response(tokenResponse.serialize(), {
+            return new Response(tokenResponse.serialize() as BufferSource, {
                 status: 200,
                 headers: { 'Content-Type': 'application/private-token-response' },
             });

@@ -25,8 +25,6 @@ export default defineConfig({
             'eslint-plugin-security',
         ],
         ignorePatterns: [...cloudflare.ignorePatterns, 'coverage/**', 'lib/**'],
-        // Types are checked by `tsc -b`, with the TypeScript version of this project.
-        options: { typeAware: true, typeCheck: false },
         rules: {
             'vite-plus/prefer-vite-plus-imports': 'error',
 

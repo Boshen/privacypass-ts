@@ -9,7 +9,7 @@ export function hexToString(x: string): string {
     return Buffer.from(x, 'hex').toString();
 }
 
-export function hexToUint8(x: string): Uint8Array {
+export function hexToUint8(x: string) {
     return new Uint8Array(Buffer.from(x, 'hex'));
 }
 
