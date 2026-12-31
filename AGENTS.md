@@ -47,14 +47,13 @@ examples/               # usage examples — run with `npm run examples`
 
 ```bash
 npm ci            # install dependencies
-npm run build     # tsc -b (required before test/bench/examples)
+npm run build     # tsc -b (required before test/examples)
 npm run test      # vp test (Vitest)
 npm run check     # vp check: format and lint (needs Node.js 22.18 or later)
 npm run check:fix # fix format and lint findings
 npm run lint      # vp lint (Oxlint)
 npm run format    # vp fmt (Oxfmt)
 npm run examples  # run examples (builds first)
-npm run bench     # run benchmarks (builds first)
 ```
 
 See [README.md](README.md) for full usage.

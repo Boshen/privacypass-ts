@@ -28,7 +28,6 @@ We provide examples in the [examples folder](examples).
 | Building        | `$ npm run build`        |
 | Unit Tests      | `$ npm run test`         |
 | Examples        | `$ npm run examples`     |
-| Benchmarking    | `$ npm run bench`        |
 | Code Linting    | `$ npm run lint`         |
 | Code Formatting | `$ npm run format`       |
 | All Checks      | `$ npm run check`        |
