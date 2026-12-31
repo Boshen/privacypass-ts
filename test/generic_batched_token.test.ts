@@ -4,7 +4,7 @@
 /* eslint-disable security/detect-object-injection */
 
 import { VOPRFClient } from '@cloudflare/voprf-ts';
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vite-plus/test';
 
 import {
     BatchedTokenRequest,

@@ -31,7 +31,8 @@ We provide examples in the [examples folder](examples).
 | Benchmarking    | `$ npm run bench`        |
 | Code Linting    | `$ npm run lint`         |
 | Code Formatting | `$ npm run format`       |
-| Format Check    | `$ npm run format:check` |
+| All Checks      | `$ npm run check`        |
+| Fix All Checks  | `$ npm run check:fix`    |
 
 ### License
 

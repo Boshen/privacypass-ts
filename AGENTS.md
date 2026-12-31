@@ -48,10 +48,11 @@ examples/               # usage examples — run with `npm run examples`
 ```bash
 npm ci            # install dependencies
 npm run build     # tsc -b (required before test/bench/examples)
-npm run test      # vitest
-npm run lint      # oxlint (needs Node.js 22.18 or later)
-npm run format    # oxfmt
-npm run format:check
+npm run test      # vp test (Vitest)
+npm run check     # vp check: format and lint (needs Node.js 22.18 or later)
+npm run check:fix # fix format and lint findings
+npm run lint      # vp lint (Oxlint)
+npm run format    # vp fmt (Oxfmt)
 npm run examples  # run examples (builds first)
 npm run bench     # run benchmarks (builds first)
 ```
