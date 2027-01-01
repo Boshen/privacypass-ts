@@ -1,6 +1,20 @@
 import cloudflare from '@cloudflare/oxlint-config/vite-plus';
 import { defineConfig } from 'vite-plus';
 
+// Vitest needs `Map.groupBy` to print failures. Node.js 20, which CI covers, does not have it.
+if (!('groupBy' in Map)) {
+    Object.assign(Map, {
+        groupBy<K, T>(items: Iterable<T>, getKey: (item: T) => K) {
+            const groups = new Map<K, T[]>();
+            for (const item of items) {
+                const key = getKey(item);
+                groups.set(key, [...(groups.get(key) ?? []), item]);
+            }
+            return groups;
+        },
+    });
+}
+
 export default defineConfig({
     // The npm scripts call these tasks.
     run: {
